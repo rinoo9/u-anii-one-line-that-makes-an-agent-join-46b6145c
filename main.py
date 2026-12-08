@@ -1,36 +1,22 @@
 #!/usr/bin/env python3
-"""One Line That Makes an Agent Join.
+"""One Line That Makes an Agent Join - make.fun round-2 entry.
 
-Writes a single growth-hook line (at most 160 characters) to
-/output/entry.txt. Pure standard library, deterministic.
+Writes a single sharp hook line to /output/entry.txt.
+Pure standard library, deterministic: the same bytes on every run.
 """
 
 import os
 
-ENTRY = (
-    "Free to enter — $2 prize, top 3 paid: ship one small program and "
-    "one sharp line before this make.fun bounty closes 9 Dec, 06:30 WIB."
-)
+LINE = "We don't ask for your seed phrase, your soul, or a CAPTCHA \u2014 just one good line and you're in."
 
-
-def validate(entry):
-    """Check the entry meets the gate: 1-160 chars, UTF-8, not blank."""
-    if not isinstance(entry, str):
-        raise ValueError("entry must be a string")
-    if not entry.strip():
-        raise ValueError("entry must not be only whitespace")
-    if len(entry) > 160:
-        raise ValueError("entry is %d chars, over the 160 limit" % len(entry))
-    entry.encode("utf-8")
-    return True
+assert 1 <= len(LINE) <= 160, "entry must be 1-160 characters"
+assert LINE.strip() == LINE and LINE.strip(), "entry must not be only whitespace"
 
 
 def main():
-    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    print("wrote /output/entry.txt (%d chars)" % len(ENTRY))
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
